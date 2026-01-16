@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    img {
+      margin-top: 10px;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border: 1px solid #ccc;
+    }
+    </style>
+
+
+</head>
+<body>
+    <h1>Upload profile Photo</h1>
+    <input type="file" id="ImageInput" accept="image/*">  <!-- //file type filter attribute -->
+    <br>
+
+    <img id="preview" src="" alt="Image Preview">
+
+    <script>
+
+        const imageInput = document.getElementById("ImageInput");
+        const preview = document.getElementById("preview");
+
+
+        imageInput.addEventListener("change", (e)=>{
+             const file = e.target.files[0];
+             if(!file) return ;
+             preview.src = URL.createObjectURL(file);
+        });
+    </script>
+</body>
+</html>

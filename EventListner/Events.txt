@@ -1,0 +1,186 @@
+1️⃣ WHAT IS AN EVENT? (CORE IDEA)
+
+A signal from the browser that something happened
+
+🧩 Real-world meaning
+Action	                Event
+User clicks a button	click
+User types	            input
+User submits form	    submit
+User presses key	    keydown
+Image loads	            load
+Checkbox changes	    change
+
+
+2️⃣ EVENT LISTENER
+
+An event listener waits for an event and runs code when it happens.
+
+✅ Syntax
+element.addEventListener("eventName", function);
+
+3️⃣ EVENT HANDLER FUNCTION
+The function that runs when the event happens
+
+Two ways to write :
+1️⃣ Anonymous function:
+btn.addEventListner("click" , ()=> { });
+
+2️⃣ Named function (better for reuse):
+function changeColor() { }
+btn.addEventListener("click" , changeColor); 
+
+4️⃣ EVENT OBJECT (e, event, evt) ⭐
+
+The Event object contains the details about the event.
+
+
+
+const button = document.getElementById("myBtn");
+
+button.addEventListener("click", (e) => {
+  console.log(e);                 // full event object
+  console.log(e.type);            // type of event
+   console.log(e.target);          // element that was clicked
+  console.log(e.target.textContent); // text inside the button
+});
+
+
+REAL-WORLD DEMO 2: TARGET ELEMENT
+
+<button>Click Me</button>
+
+<script>
+const btn = document.querySelector("button");
+
+btn.addEventListener("click", (e) => {
+  e.target.style.backgroundColor = "red";
+});
+</script>
+
+
+🔍 e.target
+
+➡ Element that triggered the event
+
+5️⃣ PREVENT DEFAULT BEHAVIOR
+Used when?
+
+To stop browser’s default action
+
+form submission 
+
+6️⃣ DIFFERENT TYPES OF EVENTS
+🖱️ MOUSE EVENTS
+mouseover
+mouseout
+dblclick
+⌨️ KEYBOARD EVENTS
+keydown
+keypress
+keyup
+
+📝 FORM EVENTS
+input
+change
+submit
+
+
+✅ Using addEventListener (MULTIPLE listeners work)
+
+<button id="btn">Click Me</button>
+
+const btn = document.getElementById("btn");
+
+function functionA() {
+  console.log("Function A ran");
+}
+
+function functionB() {
+  console.log("Function B ran");
+}
+
+btn.addEventListener("click", functionA);
+btn.addEventListener("click", functionB);
+
+
+🔹 What happens when you click the button?
+
+Function A ran
+Function B ran
+
+✔Both functions run
+✔You can add any number of listners
+
+
+❌ Using onclick (ONLY ONE works)
+
+btn.onclick = functionA;
+btn.onclick = functionB;
+
+
+What happens when you click the button?
+Function B ran
+
+
+❌ functionA is overwritten
+❌ Only the last assigned function runs
+
+🧠 Why does this happen?
+onclick:
+
+Works like a single slot
+
+New assignment replaces the old one
+
+addEventListener
+
+Works like a list
+
+New functions are added, not replaced
+
+Key takeaway
+Method	          Multiple functions?
+onclick	              ❌ No
+addEventListener	  ✅ Yes
+
+
+
+
+<button id="btn"> Submit </button>
+
+const btn = document.getElementById("btn");
+
+funtion handleClick(){
+    console.log("Button clicked!);
+    
+
+    //disable furthur clicks
+    btn.removeEventListner("click", handleClick)
+}
+
+btn.addEventListner("click" ,handleClick);
+
+🧠 What’s happening?
+Button works once
+
+After clicking, the event listener is removed
+
+Prevents double submission (very common in forms)
+
+✔ Used in submit buttons, payment buttons, OTP verification
+
+9️⃣ INLINE EVENTS (❌ DON’T USE)
+<button onclick="alert('Hi')">Click</button>
+
+❌ Why bad?
+
+Mix HTML + JS
+
+Hard to maintain
+
+Security risk
+
+✔ Always use:
+
+addEventListener

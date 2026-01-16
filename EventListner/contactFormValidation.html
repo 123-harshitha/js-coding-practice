@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .error { color:red ; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1> COntact Form Validation</h1>
+    <form id="contactForm">
+        <input type="text" id="nameInput" placeholder="Enter your username"/>
+        <span class="error" id="nameError"></span><br>
+
+        <input type="email" id="email" placeholder="Enter your email id"/>
+        <span class="error" id="emailError"></span><br>
+
+        <select id="subject">
+              <option value="">Select Subject</option>
+            <option value="support">Support</option>
+            <option value="feedback">Feedback</option>
+        </select>
+
+        <span class="error" id="subjectError"></span><br>
+
+        <textarea id="message" placeholder="Your Message">
+
+        </textarea>
+
+        <span class="error" id="messageError"></span>
+
+
+        <button type="submit">Submit</button>
+
+        <p id="successMessage"></p>
+    </form>
+
+
+    <script>
+        const form = document.getElementById("contactForm");
+        const nameInput = document.getElementById("nameInput");
+        const email = document.getElementById("email");
+        const subject = document.getElementById("subject");
+        const message = document.getElementById("message");
+
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const subjectError = document.getElementById("subjectError"); 
+        const messageError = document.getElementById("messageError");
+        const successMsg = document.getElementById("successMessage");
+
+
+        // 🧩 PROBLEM STATEMENT (READ THIS FIRST)
+
+// Create a Contact Form that:
+
+// 1️⃣ Shows error if Name is empty
+// 2️⃣ Shows error if Email is invalid
+// 3️⃣ Shows error if Message is less than 10 characters
+// 4️⃣ Shows selected Subject
+// 5️⃣ Prevents form submission if errors exist
+// 6️⃣ Shows success message if all inputs are valid
+
+      nameInput.addEventListener("input", (e)=>{
+        nameError.innerText = e.target.value.trim() === ""?"Name is Required" : "";
+      });
+
+      email.addEventListener("input", (e)=>{
+        emailError.innerText = e.value.target.includes("@")?"":"Enter the valid email";
+      });
+     
+      subject.addEventListener("change", (e)=>{
+        subjectError.innerText = e.target.value===""? "Select the option" : "";
+      });
+
+      message.addEventListener("input", (e)=>{
+        messageError.innerText = e.target.value.length < 10 ? "Text must be more than 10 characters":"";
+      });
+
+      form.addEventListener("submit", (e)=>{
+        e.preventDefault();
+
+        if(nameInput.value.trim()===""){
+            nameError.innerText = "Name is required";
+        }
+        if (!email.value.includes("@")) {
+          emailError.innerText = "Enter a valid email";
+        }
+
+        if (subject.value === "") {
+           subjectError.innerText = "Please select a subject";
+         } 
+
+        if (message.value.length < 10) {
+             messageError.innerText = "Message must be at least 10 characters";
+        }
+
+        if(nameInput.value.trim() !=="" &&
+            email.value.includes("@") && subject.value !== "" && message.value.length >= 10) {
+                successMsg.innerText = "Validation is successfull";
+                form.reset();
+        }         
+    
+    
+    
+
+      });
+    </script>
+</body>
+</html>

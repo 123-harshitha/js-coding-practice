@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+    <style>
+        .error { color: red; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<h1>Login Form</h1>
+
+<form id="loginForm">
+    <input type="text" id="username" placeholder="Username">
+    <span class="error" id="usernameError"></span><br>
+
+    <input type="password" id="password" placeholder="Password">
+    <span class="error" id="passError"></span><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+let form = document.getElementById("loginForm");
+let username = document.getElementById("username");
+let password = document.getElementById("password");
+let userError = document.getElementById("usernameError");
+let passError = document.getElementById("passError");
+
+/* INPUT EVENT */
+username.addEventListener("input", (e) => {
+    if (e.target.value.trim() === "") {
+        userError.innerText = "Username is required!";
+    } else {
+        userError.innerText = "";
+    }
+});
+
+/* INPUT EVENT */
+password.addEventListener("input", (e) => {
+    if (e.target.value.length < 6) {
+        passError.innerText = "Password must be at least 6 characters";
+    } else {
+        passError.innerText = "";
+    }
+});
+
+/* SUBMIT EVENT */
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (username.value.trim() === "") {
+        userError.innerText = "Username is required!";
+    }
+
+    if (password.value.length < 6) {
+        passError.innerText = "Password must be at least 6 characters";
+    }
+
+    if (username.value.trim() !== "" && password.value.length >= 6) {
+        alert("Login successful");
+    }
+});
+</script>
+
+</body>
+</html>

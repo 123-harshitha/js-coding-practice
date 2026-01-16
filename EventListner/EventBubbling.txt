@@ -1,0 +1,126 @@
+
+Event Bubbling:
+When you click on a child element, the event first happens on the child, 
+then moves upward to its parent, then to its parent’s parent… until the top of the page.
+
+1️⃣ Definition
+
+Event Bubbling is:
+A process where an event triggered on a child element propagates upward through its ancestors in the DOM tree, starting from the target 
+element to the document root (<html> or <body>).
+
+
+2️⃣ How Event Bubbling Works (Mechanism)
+
+Event target – The element where the event was originally triggered.
+
+Propagation path – The chain of ancestors from the target to the root (<body> → <html> → document).
+
+Bubbling phase – The event travels from the target upward through each ancestor.
+
+📘Definition (Interview / Exam Ready)
+
+Event bubbling is a mechanism where an event triggered on a child element propagates upward through its parent elements in the DOM hierarchy until it reaches the root.
+
+<html>
+  <body>
+    <div id="parent">
+      <button id="child">Click Me</button>
+    </div>
+  </body>
+</html>
+
+Click on button:
+Step 1: BUTTON event fires
+Step 2: DIV event fires
+Step 3: BODY event fires
+Step 4: HTML event fires
+
+
+
+🔹 What happens when you click the button?
+Step by step:
+
+You click the button (child)
+
+child listener runs → prints "Child clicked!"
+
+Event bubbles up to parent → parent listener runs
+
+e.target → child (the original element clicked)
+
+e.currentTarget → parent (the element whose listener is running now)
+
+Ex:
+
+<div id="parent">
+  <button id="child">Click Me</button>
+</div>
+
+Click the button → event bubbles to <div id="parent"> → then to <body> → up to <html>.
+
+🔹 Example of Bubbling Problem:
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
+parent.addEventListener("click", () => {
+  console.log("Parent clicked!");
+});
+
+child.addEventListener("click", () => {
+  console.log("Child clicked!");
+});
+
+
+Output if you click the button:
+
+Child clicked!
+Parent clicked!
+
+
+✅ Both listeners run because the event bubbled up from the child to the parent.
+
+Why This Can Be a Problem?
+
+1.unintended behavior: 
+   You might only want the child to react,
+    but the parent also reacts automatically.
+
+2.Hard to control complex UIs 
+   If many nested elements have listeners, 
+    bubbling can trigger a lot of unexpected code.
+
+
+🔹 How to Fix / Control It
+
+Stop bubbling :
+
+  child.addEventListener("click", (e) => {
+  console.log("Child clicked!");
+  e.stopPropagation(); // stops the event from going up
+});
+
+2.Use event delegation carefully
+
+Sometimes bubbling is useful (one listener for many children), 
+but you need to check e.target to see what was actually clicked.
+
+
+3️⃣ What is Event Delegation?
+
+Event Delegation is a technique where you attach a single event listener to a parent element 
+instead of attaching listeners to each child element individually.
+
+Why Use Event Delegation?
+Performance:
+
+Less memory usage because you don’t need a separate listener for every child element.
+
+Dynamic Elements:
+
+Works for elements that are added dynamically after the page loads.
+
+Simpler Code:
+
+One listener can handle all similar child elements.
+

@@ -1,0 +1,145 @@
+What are Arrow functions ?
+🔥An arrow function is a shorter syntax introduced in ES6 for writing functions.
+🔥Unlike normal functions, arrow functions do not have their own this, so this is lexically bound from the outer scope.
+🔥Because of this behavior, arrow functions are ideal for callbacks like map, filter, setTimeout, and promises.
+🔥However, arrow functions cannot be used as constructors, do not have the arguments object, and should not be used as object methods.
+🔥They improve readability and help avoid common this-related bugs.
+
+
+Q: Can arrow functions be used as constructors?
+👉 No, they do not have a prototype.
+
+Q: Why should arrow functions not be used as object methods?
+👉 Because they don’t have their own this.
+
+Q: Where are arrow functions most useful?
+👉 Callbacks, promises, array methods, and asynchronous code.
+
+
+
+
+this Keyword:
+Refers to an object that is executing the current piece of code,
+
+
+const func = (arg1 , arg2 ...) => {
+    function defination
+}
+
+used in the higher order functions like callbackes as the argument
+
+nameless functions
+
+const sum = (a ,b) =>{
+    console.log(a+b);
+}
+
+
+
+Implicit Return in Arrow functions:/automatic return 
+
+const function = (arg1 , arg2) => {
+    value;
+}
+
+
+const mul = (a,b) =>{
+    a*b;
+}
+
+
+
+
+Sync in JS
+Synchronous
+
+Synchronous means the code runs in a particular sequence of instructions given in the program.
+Each instruction waits for the previous instruction to complete its execution.
+
+Asynchronous
+
+Due to synchronous programming, sometimes important instructions get blocked because of previous instructions, which causes a delay in the UI.
+Asynchronous code execution allows the next instructions to execute immediately and does not block the flow.
+
+callbacks:
+function that is used as the argument to another function
+
+
+callback Hell :
+Nested callbacks stacked below one another forming the pyramid structure(Pyramid of Doom)
+
+This Style us becomes difficult to understand and manage.
+
+to solve the callback hell : promises used
+
+
+Promises id for "Eventual" completion of the task . It is an object in JS
+it is solution to callback hell
+
+
+let promises = new Promise((resolve , reject)=>{
+    
+});
+
+
+promise :
+   pending
+   fullfilled
+   rejected
+
+
+A javaScript Promises object can be:
+
+* Pending : the result is undefined (until the result obtained)
+* Resolved : The Result is a value (full filled)   -> resolve(result)
+* Rejected : The result is an error object
+
+
+👉 Usually, promises are created by APIs or application logic, and developers handle them using
+ async/await along with try and catch for error handling.
+
+
+
+.then() && .catch()
+
+promise.then((res) => {.....})  --this is executed when the promise is fullfilled
+promise.catch((err) =>{....})
+
+
+👉What is Promise Chaining?
+
+Promise chaining means executing multiple asynchronous tasks one after another, 
+where each task starts only after the previous one finishes.
+
+
+💡A Promise is an object representing a value that may be available now, in the future, or never. 
+💡Promises allow you to handle asynchronous code more cleanly, avoiding deep nesting
+
+🌀no deep nesting as compared to the call back hell
+🌀This is effiecient in the code quality 
+🌀Centralized error handling – .catch() handles errors from any step.
+
+😎  Key Notes:
+
+Promise chaining = sequential async execution (linear flow)
+
+Does not block the thread → still asynchronous
+
+Async/await = makes it look synchronous, still non-blocking
+
+😎✨⚡📖 ➕✅ 😱🔥
+
+✨✨✨ Most important Info : ✨✨✨
+
+JS has a single-threaded call stack → cannot block execution.
+
+Promises run async tasks outside the main thread (browser APIs / libuv).
+
+.then() callbacks execute after the promise resolves, via the microtask queue.
+ 
+
+
+
+
+
+

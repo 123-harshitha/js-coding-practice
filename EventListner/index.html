@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="myBtn">Click Me</button>
+
+    <script>
+    const button = document.getElementById("myBtn");
+
+// button.addEventListener("click", (e) => {
+//   console.log(e);                 // full event object
+//   console.log(e.type);            // type of event
+//    console.log(e.target);          // element that was clicked
+//   console.log(e.target.textContent); // text inside the button
+// });
+
+button.addEventListener("mouseover", () => {
+  button.style.color = "blue";
+});
+
+
+    </script>
+
+</body>
+</html>

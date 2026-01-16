@@ -1,0 +1,34 @@
+<!-- handle terms & conditions -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="checkbox" id="agree"/>
+    <label >I agree terms and conditions</label>
+    <button type="submit" id="submit">Submit</button>
+
+    <script>
+        const checkbox = document.getElementById("agree");
+        const submitBtn = document.getElementById("submit");
+
+        checkbox.addEventListener("change", (e)=>{
+            e.preventDefault();
+            submitBtn.disabled = !e.target.checked;
+           
+
+        });
+
+        /* Submit action */
+        submitBtn.addEventListener("click", () => {
+                 alert("Submission Successful!");
+        });
+
+       
+    </script>
+</body>
+</html>
